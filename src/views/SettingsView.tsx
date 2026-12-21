@@ -57,12 +57,12 @@ export default function SettingsView() {
       <div className="panel form">
         <h2 className="section-title">Engine</h2>
         <label>
-          Search depth: <strong>{s.engineDepth}</strong>
+          <span className="field-label">Search depth: <strong>{s.engineDepth}</strong></span>
           <input type="range" min={10} max={30} value={s.engineDepth} onChange={(e) => updateSettings({ engineDepth: +e.target.value })} />
           <span className="muted small">Higher is stronger but slower, especially on phones.</span>
         </label>
         <label>
-          Lines shown: <strong>{s.engineLines}</strong>
+          <span className="field-label">Lines shown: <strong>{s.engineLines}</strong></span>
           <input type="range" min={1} max={5} value={s.engineLines} onChange={(e) => updateSettings({ engineLines: +e.target.value })} />
         </label>
         <p className="muted small">
@@ -73,7 +73,7 @@ export default function SettingsView() {
       <div className="panel form">
         <h2 className="section-title">Board &amp; drills</h2>
         <label>
-          Opponent move delay: <strong>{s.autoPlayDelay} ms</strong>
+          <span className="field-label">Opponent move delay: <strong>{s.autoPlayDelay} ms</strong></span>
           <input type="range" min={0} max={1500} step={50} value={s.autoPlayDelay} onChange={(e) => updateSettings({ autoPlayDelay: +e.target.value })} />
         </label>
         <label className="check">
@@ -155,7 +155,7 @@ function ThemePreview({ theme }: { theme: ThemeInfo }) {
           <span key={i} style={{ background: (Math.floor(i / 4) + i) % 2 ? dark : light }} />
         ))}
       </span>
-      <span style={{ display: 'flex', flexDirection: 'column', gap: 5, flex: 1 }}>
+      <span className="theme-chips">
         <span className="theme-chip" style={{ background: accent }} />
         <span className="theme-chip" style={{ background: panel }} />
       </span>

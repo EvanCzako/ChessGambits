@@ -145,22 +145,22 @@ export default function LineEditor({ repId, lineId, fromLineId, fromPly }: Props
 
           <div className="panel form">
             <label>
-              Line name
+              <span className="field-label">Line name</span>
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Accepted, 5...d5" />
             </label>
             <label>
-              Chapter <span className="muted">(optional)</span>
+              <span className="field-label">Chapter <span className="muted">(optional)</span></span>
               <input list="chapter-options" value={chapter} onChange={(e) => setChapter(e.target.value)} placeholder="e.g. Accepted" />
               <datalist id="chapter-options">
                 {target && chaptersOf(target).map((c) => <option key={c} value={c} />)}
               </datalist>
             </label>
             <label>
-              Notes <span className="muted">(optional)</span>
+              <span className="field-label">Notes <span className="muted">(optional)</span></span>
               <textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Ideas, plans, traps to remember…" />
             </label>
             <label>
-              Repertoire
+              <span className="field-label">Repertoire</span>
               <select value={targetRep} onChange={(e) => setTargetRep(e.target.value)}>
                 {data.repertoires.map((r) => (
                   <option key={r.id} value={r.id}>

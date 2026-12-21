@@ -78,7 +78,7 @@ export default function StudyView({ repId, lineId }: { repId: string; lineId: st
             {line.notes && <p className="notes">{line.notes}</p>}
           </div>
           <EnginePanel fen={fen} on={engineOn} onToggle={setEngineOn} onArrows={setArrows} />
-          <div className="row wrap">
+          <div className="actions">
             <button className="btn primary" onClick={() => navigate(`/drill?line=${rep.id}:${line.id}`)}>
               Drill this line
             </button>

@@ -104,7 +104,7 @@ function DrillSetup() {
           <div className="panel" key={side}>
             <div className="line-top">
               <h2 className="section-title">
-                <span className={`side-dot ${side}`} /> As {side}
+                <span className={`side-dot ${side}`} /> As {side === 'white' ? 'White' : 'Black'}
               </h2>
               <button className="btn small ghost" onClick={() => setKeys(sideKeys, !allOn)}>
                 {allOn ? 'None' : 'All'}
@@ -120,7 +120,7 @@ function DrillSetup() {
                     <Checkbox checked={on > 0 && on === keys.length} indeterminate={on > 0 && on < keys.length} onChange={(v) => setKeys(keys, v)} />
                     <span>{r.name}</span>
                     <span className="muted small">
-                      {r.lines.length} lines · {dueIn(r.lines)} due
+                      {plural(r.lines.length, 'line')} · {dueIn(r.lines)} due
                     </span>
                   </label>
                   {groups.length > 1 &&
@@ -129,7 +129,7 @@ function DrillSetup() {
                         <input type="checkbox" checked={selected.has(g.key)} onChange={(e) => setKeys([g.key], e.target.checked)} />
                         <span>{g.chapter ?? NO_CHAPTER}</span>
                         <span className="muted small">
-                          {g.lines.length} lines · {dueIn(g.lines)} due
+                          {plural(g.lines.length, 'line')} · {dueIn(g.lines)} due
                         </span>
                       </label>
                     ))}
@@ -157,6 +157,8 @@ function DrillSetup() {
     </div>
   )
 }
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
 
 function Checkbox({ checked, indeterminate, onChange }: { checked: boolean; indeterminate: boolean; onChange: (v: boolean) => void }) {
   const ref = useRef<HTMLInputElement>(null)
@@ -380,7 +382,7 @@ function DrillSession({ queue }: { queue: Item[] }) {
           </div>
 
           {status === 'playing' ? (
-            <div className="row wrap">
+            <div className="actions cols-3">
               <button className="btn" onClick={revealHint} disabled={!isUserTurn} title="Shortcut: H">
                 {hint === 0 ? 'Hint' : hint === 1 ? 'Show move' : 'Hint shown'}
               </button>
@@ -392,7 +394,7 @@ function DrillSession({ queue }: { queue: Item[] }) {
               </button>
             </div>
           ) : (
-            <div className="row wrap">
+            <div className="actions">
               <button
                 className="btn"
                 onClick={() => {

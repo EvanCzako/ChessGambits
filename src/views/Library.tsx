@@ -86,18 +86,18 @@ export function RepertoireForm({
       }}
     >
       <label>
-        Name
+        <span className="field-label">Name</span>
         <input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Caro-Kann" />
       </label>
       <div className="seg">
         {(['white', 'black'] as const).map((s) => (
           <button type="button" key={s} className={color === s ? 'on' : ''} onClick={() => setColor(s)}>
-            I play {s}
+            I play {s === 'white' ? 'White' : 'Black'}
           </button>
         ))}
       </div>
       <label>
-        Description <span className="muted">(optional)</span>
+        <span className="field-label">Description <span className="muted">(optional)</span></span>
         <textarea rows={2} value={description} onChange={(e) => setDescription(e.target.value)} />
       </label>
       <div className="row">
