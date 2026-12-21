@@ -296,7 +296,13 @@ function DrillSession({ queue }: { queue: Item[] }) {
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  if (status === 'sessionDone') return <SessionSummary results={results} />
+  // Ending early still shows how the finished lines went; with nothing finished, just leave.
+  const endDrill = () => {
+    if (results.length) setStatus('sessionDone')
+    else navigate('/drill')
+  }
+
+  if (status === 'sessionDone') return <SessionSummary results={results} total={queue.length} />
 
   const expected = isUserTurn ? verbose[ply] : null
   const highlights: Record<string, React.CSSProperties> = {}
@@ -310,9 +316,9 @@ function DrillSession({ queue }: { queue: Item[] }) {
   return (
     <div className="page">
       <div className="drill-head">
-        <a className="back" href="#/drill">
+        <button className="back" onClick={endDrill}>
           ← End drill
-        </a>
+        </button>
         <span className="muted small">
           Line {index + 1} / {queue.length}
         </span>
@@ -332,15 +338,23 @@ function DrillSession({ queue }: { queue: Item[] }) {
             highlights={highlights}
             showCoordinates={data.settings.showCoordinates}
           />
-          <div className={`drill-msg ${message?.kind ?? ''}`}>
-            {message?.text ??
-              (isUserTurn ? (
-                <>
-                  Your move <span className="muted">({rep.color})</span>
-                </>
-              ) : status === 'playing' ? (
-                <span className="muted">Opponent to move…</span>
-              ) : null)}
+          <div className={`drill-msg ${message?.kind ?? ''} ${status === 'lineDone' ? 'done' : ''}`}>
+            <span>
+              {message?.text ??
+                (isUserTurn ? (
+                  <>
+                    Your move <span className="muted">({rep.color})</span>
+                  </>
+                ) : status === 'playing' ? (
+                  <span className="muted">Opponent to move…</span>
+                ) : null)}
+            </span>
+            {/* Right under the board, where a thumb already is on a phone. */}
+            {status === 'lineDone' && (
+              <button className="btn primary" onClick={nextLine}>
+                {index + 1 >= queue.length ? 'Finish' : 'Next line →'}
+              </button>
+            )}
           </div>
         </div>
         <div className="side-col">
@@ -379,9 +393,6 @@ function DrillSession({ queue }: { queue: Item[] }) {
             </div>
           ) : (
             <div className="row wrap">
-              <button className="btn primary big" onClick={nextLine}>
-                {index + 1 >= queue.length ? 'Finish' : 'Next line →'}
-              </button>
               <button
                 className="btn"
                 onClick={() => {
@@ -405,11 +416,17 @@ function DrillSession({ queue }: { queue: Item[] }) {
   )
 }
 
-function SessionSummary({ results }: { results: Result[] }) {
+function SessionSummary({ results, total }: { results: Result[]; total: number }) {
   const perfect = results.filter((r) => r.mistakes === 0).length
+  const early = results.length < total
   return (
     <div className="page narrow">
-      <h1>Session complete</h1>
+      <h1>{early ? 'Drill ended' : 'Session complete'}</h1>
+      {early && (
+        <p className="muted">
+          You finished {results.length} of {total} lines.
+        </p>
+      )}
       <p className="big-stat">
         {perfect} / {results.length} <span className="muted">perfect</span>
       </p>
