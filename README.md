@@ -5,6 +5,7 @@ A personal chess-openings trainer: a study library of repertoires, Chessly-style
 ## Features
 
 - **Study library**: repertoires grouped by White and Black, each holding named lines with notes. Step through lines with the buttons or the arrow keys.
+- **Chapters**: lines can have an optional chapter (e.g. Accepted / Declined). A repertoire page groups lines by chapter, each with its own Drill button, and drill setup lets you choose individual chapters.
 - **Add lines**: play both sides on the board, or paste moves/PGN (`1. e4 c6 2. d4 d5 …`). "Branch from here" starts a new line from any position in an existing one. The editor warns about duplicate lines and about two lines playing different moves for you in the same position.
 - **Drill shuffle**: pick repertoires, then shuffle all lines or do "due & weak first". The trainer plays the opponent's moves and you play yours from memory. A wrong move is flagged, the hint shows the piece and then the arrow, and lines you miss come back sooner (Leitner boxes: 4h → 1d → 3d → 7d → 16d → 35d).
 - **Stockfish 19**: toggle it on in study, drill or the editor to see the eval bar, top lines (MultiPV) and best-move arrows. Depth and line count are set in Settings.

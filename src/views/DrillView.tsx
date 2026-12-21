@@ -5,10 +5,12 @@ import Board, { type MoveInput } from '../components/Board'
 import MoveList from '../components/MoveList'
 import EnginePanel from '../components/EnginePanel'
 import { useStore } from '../lib/store'
+import { themeColor } from '../lib/theme'
 import { navigate, type Route } from '../lib/router'
 import { fenAt, verboseMoves } from '../lib/chess'
 import { isDue, orderForDrill } from '../lib/srs'
 import type { Line, Repertoire } from '../lib/types'
+import { chapterKey, decodeKeys, encodeKeys, groupByChapter, linesForKeys, NO_CHAPTER } from '../lib/chapters'
 
 interface Item {
   rep: Repertoire
@@ -37,8 +39,7 @@ export default function DrillView({ route }: { route: Route }) {
       return rep && line ? [{ rep, line }] : []
     }
     if (!repsParam) return null
-    const ids = repsParam.split(',')
-    const items = data.repertoires.filter((r) => ids.includes(r.id)).flatMap((rep) => rep.lines.map((line) => ({ rep, line })))
+    const items = linesForKeys(data.repertoires, decodeKeys(repsParam))
     const ordered = orderForDrill(
       items.map((i) => ({ ...i, id: i.line.id })),
       data.stats,
@@ -59,7 +60,7 @@ export default function DrillView({ route }: { route: Route }) {
         <div className="panel empty">
           <p>Nothing to drill{modeParam === 'due' ? ': no lines are due right now' : ''}.</p>
           {modeParam === 'due' && (
-            <button className="btn primary" onClick={() => navigate(`/drill?reps=${repsParam}&mode=shuffle`)}>
+            <button className="btn primary" onClick={() => navigate(`/drill?reps=${encodeKeys(decodeKeys(repsParam ?? ''))}&mode=shuffle`)}>
               Shuffle all instead
             </button>
           )}
@@ -71,21 +72,22 @@ export default function DrillView({ route }: { route: Route }) {
 
 function DrillSetup() {
   const { data } = useStore()
-  const [selected, setSelected] = useState<Set<string>>(() => new Set(data.repertoires.map((r) => r.id)))
+  const groupsOf = (r: Repertoire) => groupByChapter(r).map((g) => ({ ...g, key: chapterKey(r.id, g.chapter) }))
+  const [selected, setSelected] = useState<Set<string>>(() => new Set(data.repertoires.flatMap((r) => groupsOf(r).map((g) => g.key))))
   const [mode, setMode] = useState<Mode>('shuffle')
 
-  const toggle = (id: string) =>
+  const setKeys = (keys: string[], on: boolean) =>
     setSelected((s) => {
       const n = new Set(s)
-      if (n.has(id)) n.delete(id)
-      else n.add(id)
+      keys.forEach((k) => (on ? n.add(k) : n.delete(k)))
       return n
     })
 
-  const chosen = data.repertoires.filter((r) => selected.has(r.id))
-  const total = chosen.reduce((a, r) => a + r.lines.length, 0)
-  const due = chosen.reduce((a, r) => a + r.lines.filter((l) => isDue(data.stats[l.id])).length, 0)
+  const chosen = linesForKeys(data.repertoires, [...selected])
+  const total = chosen.length
+  const due = chosen.filter((i) => isDue(data.stats[i.line.id])).length
   const count = mode === 'due' ? due : total
+  const dueIn = (lines: Line[]) => lines.filter((l) => isDue(data.stats[l.id])).length
 
   return (
     <div className="page narrow">
@@ -96,35 +98,44 @@ function DrillSetup() {
       {(['white', 'black'] as const).map((side) => {
         const reps = data.repertoires.filter((r) => r.color === side)
         if (!reps.length) return null
-        const allOn = reps.every((r) => selected.has(r.id))
+        const sideKeys = reps.flatMap((r) => groupsOf(r).map((g) => g.key))
+        const allOn = sideKeys.every((k) => selected.has(k))
         return (
           <div className="panel" key={side}>
             <div className="line-top">
               <h2 className="section-title">
                 <span className={`side-dot ${side}`} /> As {side}
               </h2>
-              <button
-                className="btn small ghost"
-                onClick={() =>
-                  setSelected((s) => {
-                    const n = new Set(s)
-                    reps.forEach((r) => (allOn ? n.delete(r.id) : n.add(r.id)))
-                    return n
-                  })
-                }
-              >
+              <button className="btn small ghost" onClick={() => setKeys(sideKeys, !allOn)}>
                 {allOn ? 'None' : 'All'}
               </button>
             </div>
-            {reps.map((r) => (
-              <label key={r.id} className="check">
-                <input type="checkbox" checked={selected.has(r.id)} onChange={() => toggle(r.id)} />
-                <span>{r.name}</span>
-                <span className="muted small">
-                  {r.lines.length} lines · {r.lines.filter((l) => isDue(data.stats[l.id])).length} due
-                </span>
-              </label>
-            ))}
+            {reps.map((r) => {
+              const groups = groupsOf(r)
+              const keys = groups.map((g) => g.key)
+              const on = keys.filter((k) => selected.has(k)).length
+              return (
+                <div key={r.id}>
+                  <label className="check">
+                    <Checkbox checked={on > 0 && on === keys.length} indeterminate={on > 0 && on < keys.length} onChange={(v) => setKeys(keys, v)} />
+                    <span>{r.name}</span>
+                    <span className="muted small">
+                      {r.lines.length} lines · {dueIn(r.lines)} due
+                    </span>
+                  </label>
+                  {groups.length > 1 &&
+                    groups.map((g) => (
+                      <label key={g.key} className="check sub">
+                        <input type="checkbox" checked={selected.has(g.key)} onChange={(e) => setKeys([g.key], e.target.checked)} />
+                        <span>{g.chapter ?? NO_CHAPTER}</span>
+                        <span className="muted small">
+                          {g.lines.length} lines · {dueIn(g.lines)} due
+                        </span>
+                      </label>
+                    ))}
+                </div>
+              )
+            })}
           </div>
         )
       })}
@@ -139,12 +150,20 @@ function DrillSetup() {
       <button
         className="btn primary big"
         disabled={count === 0}
-        onClick={() => navigate(`/drill?reps=${[...selected].join(',')}&mode=${mode}&n=${Date.now()}`)}
+        onClick={() => navigate(`/drill?reps=${encodeKeys([...selected])}&mode=${mode}&n=${Date.now()}`)}
       >
         Start drilling {count} line{count === 1 ? '' : 's'}
       </button>
     </div>
   )
+}
+
+function Checkbox({ checked, indeterminate, onChange }: { checked: boolean; indeterminate: boolean; onChange: (v: boolean) => void }) {
+  const ref = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    if (ref.current) ref.current.indeterminate = indeterminate
+  }, [indeterminate])
+  return <input ref={ref} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked || indeterminate)} />
 }
 
 type Status = 'playing' | 'lineDone' | 'sessionDone'
@@ -282,11 +301,11 @@ function DrillSession({ queue }: { queue: Item[] }) {
   const expected = isUserTurn ? verbose[ply] : null
   const highlights: Record<string, React.CSSProperties> = {}
   if (wrongSquares) {
-    highlights[wrongSquares.from] = { background: 'rgba(220, 60, 60, 0.45)' }
-    highlights[wrongSquares.to] = { background: 'rgba(220, 60, 60, 0.45)' }
+    highlights[wrongSquares.from] = { background: 'var(--sq-wrong)' }
+    highlights[wrongSquares.to] = { background: 'var(--sq-wrong)' }
   }
-  if (expected && hint >= 1) highlights[expected.from] = { background: 'rgba(80, 200, 120, 0.55)' }
-  const hintArrows: Arrow[] = expected && hint >= 2 ? [{ startSquare: expected.from, endSquare: expected.to, color: 'rgba(80, 200, 120, 0.85)' }] : []
+  if (expected && hint >= 1) highlights[expected.from] = { background: 'var(--sq-hint)' }
+  const hintArrows: Arrow[] = expected && hint >= 2 ? [{ startSquare: expected.from, endSquare: expected.to, color: themeColor('--arrow-hint') }] : []
 
   return (
     <div className="page">

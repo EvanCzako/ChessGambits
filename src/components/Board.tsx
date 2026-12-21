@@ -22,10 +22,11 @@ interface Props {
   movableSide?: Side
 }
 
-const LAST = { background: 'rgba(232, 176, 75, 0.42)' }
-const SELECTED = { background: 'rgba(98, 160, 234, 0.55)' }
-const DOT = { background: 'radial-gradient(circle, rgba(20,20,20,0.28) 22%, transparent 24%)' }
-const RING = { background: 'radial-gradient(circle, transparent 58%, rgba(20,20,20,0.28) 60%)' }
+// Colors come from the active theme (CSS variables in index.css).
+const LAST = { background: 'var(--sq-last)' }
+const SELECTED = { background: 'var(--sq-select)' }
+const DOT = { background: 'radial-gradient(circle, var(--sq-dot) 22%, transparent 24%)' }
+const RING = { background: 'radial-gradient(circle, transparent 58%, var(--sq-dot) 60%)' }
 
 export default function Board({ fen, orientation, onMove, lastMove, arrows, highlights, showCoordinates = true, movableSide }: Props) {
   const [selected, setSelected] = useState<string | null>(null)
@@ -79,7 +80,7 @@ export default function Board({ fen, orientation, onMove, lastMove, arrows, high
   const promoColor = chess.turn()
 
   return (
-    <div className="board-wrap">
+    <div className={`board-wrap${onMove ? ' interactive' : ''}`}>
       <Chessboard
         options={{
           id: 'main-board',
@@ -90,9 +91,11 @@ export default function Board({ fen, orientation, onMove, lastMove, arrows, high
           squareStyles,
           allowDragging: canMove,
           animationDurationInMs: 180,
-          darkSquareStyle: { backgroundColor: '#8a6e4f' },
-          lightSquareStyle: { backgroundColor: '#e9dcc0' },
-          boardStyle: { borderRadius: 6, overflow: 'hidden', boxShadow: '0 6px 24px rgba(0,0,0,.35)' },
+          darkSquareStyle: { backgroundColor: 'var(--board-dark)' },
+          lightSquareStyle: { backgroundColor: 'var(--board-light)' },
+          darkSquareNotationStyle: { color: 'var(--board-light)' },
+          lightSquareNotationStyle: { color: 'var(--board-dark)' },
+          boardStyle: { borderRadius: 6, overflow: 'hidden', boxShadow: 'var(--shadow)' },
           canDragPiece: ({ piece }) => canMove && piece.pieceType[0] === chess.turn(),
           onPieceDrop: ({ sourceSquare, targetSquare }) => {
             if (!targetSquare || !canMove) return false

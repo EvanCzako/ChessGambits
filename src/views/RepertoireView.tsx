@@ -3,6 +3,8 @@ import { useStore } from '../lib/store'
 import { navigate } from '../lib/router'
 import { formatMoves } from '../lib/chess'
 import { isDue, masteryLabel } from '../lib/srs'
+import { chapterKey, encodeKeys, groupByChapter, NO_CHAPTER } from '../lib/chapters'
+import type { Line, LineStats } from '../lib/types'
 import { RepertoireForm } from './Library'
 
 export default function RepertoireView({ repId }: { repId: string }) {
@@ -19,6 +21,7 @@ export default function RepertoireView({ repId }: { repId: string }) {
       : a.moves.join(' ').localeCompare(b.moves.join(' ')),
   )
   const due = rep.lines.filter((l) => isDue(data.stats[l.id])).length
+  const groups = groupByChapter(rep).length
 
   return (
     <div className="page">
@@ -95,23 +98,54 @@ export default function RepertoireView({ repId }: { repId: string }) {
         </div>
       )}
 
-      <ul className="lines">
-        {lines.map((l) => {
-          const s = data.stats[l.id]
-          return (
-            <li key={l.id}>
-              <a href={`#/rep/${rep.id}/line/${l.id}`} className="line-item">
-                <div className="line-top">
-                  <span className="line-name">{l.name}</span>
-                  <span className={`badge m-${masteryLabel(s).toLowerCase()}`}>{masteryLabel(s)}</span>
+      {groupByChapter(rep, lines).map(({ chapter, lines: group }) => {
+        const chapterDue = group.filter((l) => isDue(data.stats[l.id])).length
+        const key = encodeKeys([chapterKey(rep.id, chapter)])
+        return (
+          <section key={chapter ?? '__none'} className={groups > 1 ? 'chapter' : undefined}>
+            {groups > 1 && (
+              <div className="chapter-head">
+                <h2>
+                  {chapter ?? NO_CHAPTER} <span className="muted small">{group.length} line{group.length === 1 ? '' : 's'}</span>
+                </h2>
+                <div className="row">
+                  {chapterDue > 0 && (
+                    <button className="btn small ghost" onClick={() => navigate(`/drill?reps=${key}&mode=due`)}>
+                      {chapterDue} due
+                    </button>
+                  )}
+                  <button className="btn small" onClick={() => navigate(`/drill?reps=${key}`)}>
+                    Drill
+                  </button>
                 </div>
-                <div className="line-moves">{formatMoves(l.moves)}</div>
-              </a>
-            </li>
-          )
-        })}
-      </ul>
+              </div>
+            )}
+            <LineList repId={rep.id} lines={group} stats={data.stats} />
+          </section>
+        )
+      })}
     </div>
+  )
+}
+
+function LineList({ repId, lines, stats }: { repId: string; lines: Line[]; stats: Record<string, LineStats> }) {
+  return (
+    <ul className="lines">
+      {lines.map((l) => {
+        const s = stats[l.id]
+        return (
+          <li key={l.id}>
+            <a href={`#/rep/${repId}/line/${l.id}`} className="line-item">
+              <div className="line-top">
+                <span className="line-name">{l.name}</span>
+                <span className={`badge m-${masteryLabel(s).toLowerCase()}`}>{masteryLabel(s)}</span>
+              </div>
+              <div className="line-moves">{formatMoves(l.moves)}</div>
+            </a>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 

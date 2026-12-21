@@ -12,6 +12,7 @@ export const DEFAULT_SETTINGS: Settings = {
   autoPlayDelay: 450,
   showCoordinates: true,
   lineSort: 'moves',
+  theme: 'midnight',
 }
 
 /**
@@ -30,12 +31,33 @@ function load(): AppData {
     const raw = localStorage.getItem(KEY)
     if (raw) {
       const d = JSON.parse(raw) as AppData
-      return { ...d, settings: { ...DEFAULT_SETTINGS, ...d.settings } }
+      return migrate({ ...d, settings: { ...DEFAULT_SETTINGS, ...d.settings } })
     }
   } catch {
     /* fall through to a fresh start */
   }
-  return { version: 1, repertoires: seedRepertoires(), stats: {}, settings: DEFAULT_SETTINGS }
+  return { version: 1, repertoires: seedRepertoires(), stats: {}, settings: DEFAULT_SETTINGS, migrations: ['chapters'] }
+}
+
+/**
+ * One-time upgrade: chapters were added after lines already existed in this
+ * browser, so copy each line's chapter from the default library by line id.
+ * Runs once, so later chapter edits are never overwritten.
+ */
+function migrate(d: AppData): AppData {
+  const done = d.migrations ?? []
+  if (done.includes('chapters')) return d
+  const chapterById = new Map<string, string>()
+  for (const r of DEFAULT_LIBRARY.repertoires as Repertoire[])
+    for (const l of r.lines) if (l.chapter) chapterById.set(l.id, l.chapter)
+  return {
+    ...d,
+    migrations: [...done, 'chapters'],
+    repertoires: d.repertoires.map((r) => ({
+      ...r,
+      lines: r.lines.map((l) => (l.chapter || !chapterById.has(l.id) ? l : { ...l, chapter: chapterById.get(l.id) })),
+    })),
+  }
 }
 
 export function validateImport(raw: unknown): AppData {
@@ -45,7 +67,8 @@ export function validateImport(raw: unknown): AppData {
     if (!r.id || !r.name || !Array.isArray(r.lines)) throw new Error('A repertoire in this file is malformed.')
     for (const l of r.lines) parseMoveText(l.moves.join(' ')) // throws on illegal lines
   }
-  return { version: 1, repertoires: d.repertoires, stats: d.stats ?? {}, settings: { ...DEFAULT_SETTINGS, ...d.settings } }
+  // Older backups predate chapters, so give them the same one-time upgrade.
+  return migrate({ version: 1, repertoires: d.repertoires, stats: d.stats ?? {}, settings: { ...DEFAULT_SETTINGS, ...d.settings }, migrations: d.migrations })
 }
 
 interface Store {

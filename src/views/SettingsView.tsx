@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useStore, validateImport, seedRepertoires } from '../lib/store'
 import { uid } from '../lib/chess'
+import { THEMES, type ThemeInfo } from '../lib/theme'
 
 export default function SettingsView() {
   const { data, updateSettings, replaceAll, resetStats, saveRep } = useStore()
@@ -31,6 +32,27 @@ export default function SettingsView() {
   return (
     <div className="page narrow">
       <h1>Settings</h1>
+
+      <div className="panel">
+        <h2 className="section-title">Color palette</h2>
+        <div className="themes" role="radiogroup" aria-label="Color palette">
+          {THEMES.map((t) => (
+            <button
+              key={t.id}
+              role="radio"
+              aria-checked={s.theme === t.id}
+              className={`theme-opt${s.theme === t.id ? ' on' : ''}`}
+              onClick={() => updateSettings({ theme: t.id })}
+            >
+              <ThemePreview theme={t} />
+              <span className="theme-name">
+                {t.name}
+                <span className="muted small">{t.dark ? 'Dark' : 'Light'}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
 
       <div className="panel form">
         <h2 className="section-title">Engine</h2>
@@ -121,5 +143,22 @@ export default function SettingsView() {
         </div>
       </div>
     </div>
+  )
+}
+
+function ThemePreview({ theme }: { theme: ThemeInfo }) {
+  const [bg, panel, accent, light, dark] = theme.swatch
+  return (
+    <span className="theme-preview" style={{ background: bg }}>
+      <span className="theme-board">
+        {Array.from({ length: 16 }, (_, i) => (
+          <span key={i} style={{ background: (Math.floor(i / 4) + i) % 2 ? dark : light }} />
+        ))}
+      </span>
+      <span style={{ display: 'flex', flexDirection: 'column', gap: 5, flex: 1 }}>
+        <span className="theme-chip" style={{ background: accent }} />
+        <span className="theme-chip" style={{ background: panel }} />
+      </span>
+    </span>
   )
 }

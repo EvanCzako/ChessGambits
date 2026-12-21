@@ -9,6 +9,7 @@
         {
           "id": "lbugp63wi9wg",
           "name": "Accepted, 1-1",
+          "chapter": "Accepted",
           "moves": [
             "e4",
             "e5",
@@ -38,6 +39,7 @@
         {
           "id": "26ugqe6zkzqx",
           "name": "Accepted, 1-2",
+          "chapter": "Accepted",
           "moves": [
             "e4",
             "e5",
@@ -67,6 +69,7 @@
         {
           "id": "1sywub0emz04",
           "name": "Accepted, 1-3",
+          "chapter": "Accepted",
           "moves": [
             "e4",
             "e5",
@@ -96,6 +99,7 @@
         {
           "id": "r6hgn8bvvqo4",
           "name": "Accepted, 2-1",
+          "chapter": "Accepted",
           "moves": [
             "e4",
             "e5",
@@ -121,6 +125,7 @@
         {
           "id": "xbh3nknpza0u",
           "name": "Accepted, 2-2",
+          "chapter": "Accepted",
           "moves": [
             "e4",
             "e5",
@@ -142,6 +147,7 @@
         {
           "id": "i06g3brk0yqj",
           "name": "Accepted, 2-3",
+          "chapter": "Accepted",
           "moves": [
             "e4",
             "e5",
@@ -165,6 +171,7 @@
         {
           "id": "u1olxj6z3fde",
           "name": "Accepted, 2-4",
+          "chapter": "Accepted",
           "moves": [
             "e4",
             "e5",
@@ -192,6 +199,7 @@
         {
           "id": "kv7gt47x8726",
           "name": "Accepted, 2-5",
+          "chapter": "Accepted",
           "moves": [
             "e4",
             "e5",
@@ -221,6 +229,7 @@
         {
           "id": "9g5c8eihanmx",
           "name": "Accepted, 2-6",
+          "chapter": "Accepted",
           "moves": [
             "e4",
             "e5",
@@ -248,6 +257,7 @@
         {
           "id": "hfrir4plcvky",
           "name": "Accepted, 2-7",
+          "chapter": "Accepted",
           "moves": [
             "e4",
             "e5",
@@ -275,6 +285,7 @@
         {
           "id": "cwjdu9x6gjnr",
           "name": "Critical, 1-1",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "e5",
@@ -304,6 +315,7 @@
         {
           "id": "rvg6g99mize9",
           "name": "Critical, 1-2",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "e5",
@@ -329,6 +341,7 @@
         {
           "id": "umapgwj9l45a",
           "name": "Critical, 1-3",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "e5",
@@ -358,6 +371,7 @@
         {
           "id": "o37z562emh5u",
           "name": "Rare, 1-1",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "e5",
@@ -371,6 +385,7 @@
         {
           "id": "v1hejrcuogpn",
           "name": "Rare, 1-2",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "e5",
@@ -398,6 +413,7 @@
         {
           "id": "mx2921nyqnpw",
           "name": "Rare, 1-3",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "e5",
@@ -423,6 +439,7 @@
         {
           "id": "hxexsrlxsauj",
           "name": "Rare, 1-4",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "e5",
@@ -456,6 +473,7 @@
         {
           "id": "1a26r8c62l6k",
           "name": "Declined, 1-1",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "c5",
@@ -483,6 +501,7 @@
         {
           "id": "w4sf1b9n472c",
           "name": "Declined, 1-2",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "c5",
@@ -506,6 +525,7 @@
         {
           "id": "zx4vh63u6qf6",
           "name": "Declined, 2-1",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "c5",
@@ -539,6 +559,7 @@
         {
           "id": "hsvilj3m8zrh",
           "name": "Declined, 2-2",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "c5",
@@ -572,6 +593,7 @@
         {
           "id": "6x51gixuasvk",
           "name": "Declined, 2-3",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "c5",
@@ -603,6 +625,7 @@
         {
           "id": "rercqh29dne3",
           "name": "Declined, 2-4",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "c5",
@@ -628,6 +651,7 @@
         {
           "id": "5dpam3t2esle",
           "name": "Declined, 2-5",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "c5",
@@ -647,6 +671,7 @@
         {
           "id": "bdihci03p2un",
           "name": "Declined, 3-1",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "c5",
@@ -674,6 +699,7 @@
         {
           "id": "tb3zimp9qwui",
           "name": "Declined, 3-2",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "c5",
@@ -705,6 +731,7 @@
         {
           "id": "8yag5kpctg3v",
           "name": "Declined, 3-3",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "c5",
@@ -740,6 +767,7 @@
         {
           "id": "rmodccfbvbd4",
           "name": "Declined, 3-4",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "c5",
@@ -769,6 +797,7 @@
         {
           "id": "8sijjsu7wzqo",
           "name": "Declined, 3-5",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "c5",
@@ -796,6 +825,7 @@
         {
           "id": "gfkp1c6lyrma",
           "name": "Declined, 3-6",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "c5",
@@ -821,6 +851,7 @@
         {
           "id": "o01s6prgznv9",
           "name": "Declined, 3-7",
+          "chapter": "Declined",
           "moves": [
             "e4",
             "c5",
@@ -833,6 +864,484 @@
             "exd5",
             "Qxd5",
             "Nf3"
+          ]
+        },
+        {
+          "id": "sd3v0jsucfqc",
+          "name": "Accepted, 1-1",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "Nc6",
+            "Nf3",
+            "e6",
+            "Bc4",
+            "a6",
+            "O-O",
+            "d6",
+            "Qe2"
+          ]
+        },
+        {
+          "id": "9xggxpp5eod2",
+          "name": "Accepted, 1-2",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "Nc6",
+            "Nf3",
+            "e6",
+            "Bc4",
+            "a6",
+            "O-O",
+            "Nge7",
+            "Bg5",
+            "f6",
+            "Be3",
+            "Ng6",
+            "Bb3",
+            "b5",
+            "Nd5",
+            "exd5",
+            "exd5",
+            "Nce5",
+            "d6",
+            "Bb7",
+            "Nxe5",
+            "fxe5",
+            "f4"
+          ]
+        },
+        {
+          "id": "xu54ougaga6h",
+          "name": "Accepted, 1-3",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "Nc6",
+            "Nf3",
+            "e6",
+            "Bc4",
+            "a6",
+            "O-O",
+            "Nge7",
+            "Bg5",
+            "f6",
+            "Be3",
+            "Ng6",
+            "Bb3",
+            "b5",
+            "Nd5",
+            "Rb8",
+            "Re1"
+          ]
+        },
+        {
+          "id": "r9rci8k5hrub",
+          "name": "Accepted, 1-4",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "Nc6",
+            "Nf3",
+            "e6",
+            "Bc4",
+            "d6",
+            "Qe2"
+          ]
+        },
+        {
+          "id": "bykn72p9kh50",
+          "name": "Accepted, 1-5",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "Nc6",
+            "Nf3",
+            "g6",
+            "Bc4",
+            "Bg7",
+            "e5",
+            "Nxe5",
+            "Nxe5",
+            "Bxe5",
+            "Bxf7+",
+            "Kxf7",
+            "Qd5+",
+            "Kg7",
+            "Qxe5+",
+            "Nf6",
+            "O-O"
+          ]
+        },
+        {
+          "id": "ehxhv6jplxu3",
+          "name": "Accepted, 1-6",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "Nc6",
+            "Nf3",
+            "g6",
+            "Bc4",
+            "Bg7",
+            "e5",
+            "Nh6",
+            "O-O",
+            "O-O",
+            "Bf4"
+          ]
+        },
+        {
+          "id": "n9qpklwapuc8",
+          "name": "Accepted, 2-1",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "Nc6",
+            "Nf3",
+            "d6",
+            "Bc4",
+            "e6",
+            "Qe2",
+            "a6",
+            "O-O",
+            "Qc7",
+            "Rd1",
+            "Nf6",
+            "Bf4",
+            "Ne5",
+            "Bxe5",
+            "dxe5",
+            "Rac1"
+          ]
+        },
+        {
+          "id": "0kajcrrlt3cg",
+          "name": "Accepted, 2-2",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "Nc6",
+            "Nf3",
+            "d6",
+            "Bc4",
+            "e6",
+            "Qe2",
+            "a6",
+            "O-O",
+            "Qc7",
+            "Rd1",
+            "Nf6",
+            "Bf4",
+            "Be7",
+            "Rac1"
+          ]
+        },
+        {
+          "id": "alieqs1ox7qo",
+          "name": "Accepted, 2-3",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "Nc6",
+            "Nf3",
+            "d6",
+            "Bc4",
+            "e6",
+            "Qe2",
+            "Nf6",
+            "O-O",
+            "Be7",
+            "Rd1",
+            "e5",
+            "Be3",
+            "O-O",
+            "Rac1"
+          ]
+        },
+        {
+          "id": "r7ntirm40awj",
+          "name": "Accepted, 2-4",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "Nc6",
+            "Nf3",
+            "d6",
+            "Bc4",
+            "Nf6",
+            "e5",
+            "dxe5",
+            "Qxd8+",
+            "Nxd8",
+            "Nb5"
+          ]
+        },
+        {
+          "id": "2gl3wof129ns",
+          "name": "Accepted, 2-5",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "Nc6",
+            "Nf3",
+            "d6",
+            "Bc4",
+            "Nf6",
+            "e5",
+            "dxe5",
+            "Qxd8+",
+            "Kxd8",
+            "Ng5"
+          ]
+        },
+        {
+          "id": "gpclgcii57cf",
+          "name": "Accepted, 2-6",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "Nc6",
+            "Nf3",
+            "d6",
+            "Bc4",
+            "Nf6",
+            "e5",
+            "Ng4",
+            "e6",
+            "fxe6",
+            "Ng5",
+            "Nge5",
+            "Bb3",
+            "d5",
+            "Bf4"
+          ]
+        },
+        {
+          "id": "au1cpsq97hro",
+          "name": "Accepted, 2-7",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "Nc6",
+            "Nf3",
+            "d6",
+            "Bc4",
+            "Nf6",
+            "e5",
+            "Ng4",
+            "e6",
+            "Bxe6",
+            "Bxe6",
+            "fxe6",
+            "Ng5",
+            "Nf6",
+            "Nxe6",
+            "Qd7",
+            "Qe2"
+          ]
+        },
+        {
+          "id": "1z7vutm49rhg",
+          "name": "Accepted, 2-8",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "Nc6",
+            "Nf3",
+            "d6",
+            "Bc4",
+            "Nf6",
+            "e5",
+            "Nxe5",
+            "Nxe5",
+            "dxe5",
+            "Bxf7+",
+            "Kxf7",
+            "Qxd8"
+          ]
+        },
+        {
+          "id": "owukwd2hbkn3",
+          "name": "Accepted, 2-9",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "Nc6",
+            "Nf3",
+            "d6",
+            "Bc4",
+            "Bg4",
+            "Bxf7+",
+            "Kxf7",
+            "Ng5+"
+          ]
+        },
+        {
+          "id": "ej6tpnpzh79o",
+          "name": "Accepted, 3-1",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "e6",
+            "Bc4",
+            "a6",
+            "Nf3",
+            "b5",
+            "Bb3",
+            "Bb7",
+            "O-O",
+            "b4",
+            "Nd5",
+            "exd5",
+            "exd5",
+            "d6",
+            "Qd4",
+            "Nf6",
+            "Qxb4",
+            "Qc7",
+            "Bf4"
+          ]
+        },
+        {
+          "id": "wo907w8hjllb",
+          "name": "Accepted, 3-2",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "d6",
+            "Bc4",
+            "e6",
+            "Nf3",
+            "Be7",
+            "O-O",
+            "Nf6",
+            "Qe2",
+            "O-O",
+            "Rd1"
+          ]
+        },
+        {
+          "id": "qvilm55mlo9j",
+          "name": "Accepted, 3-3",
+          "chapter": "Accepted",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "c3",
+            "dxc3",
+            "Nxc3",
+            "g6",
+            "Bc4",
+            "Bg7",
+            "Qb3",
+            "e6",
+            "Nb5"
           ]
         }
       ]

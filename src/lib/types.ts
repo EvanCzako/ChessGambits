@@ -6,6 +6,8 @@ export interface Line {
   /** SAN moves from the starting position, both sides. */
   moves: string[]
   notes?: string
+  /** Optional grouping inside a repertoire, e.g. "Accepted" or "Declined". */
+  chapter?: string
 }
 
 export interface Repertoire {
@@ -33,6 +35,8 @@ export interface Settings {
   showCoordinates: boolean
   /** How lines are ordered in a repertoire: by move order, or by name A–Z. */
   lineSort: 'moves' | 'name'
+  /** Color palette id, see src/lib/theme.ts. */
+  theme: string
 }
 
 export interface AppData {
@@ -40,4 +44,6 @@ export interface AppData {
   repertoires: Repertoire[]
   stats: Record<string, LineStats>
   settings: Settings
+  /** One-time data upgrades that have already run in this browser. */
+  migrations?: string[]
 }

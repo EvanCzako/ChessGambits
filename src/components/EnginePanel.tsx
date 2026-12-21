@@ -4,6 +4,7 @@ import type { Arrow } from 'react-chessboard'
 import { engine, formatScore, whiteShare, type Analysis } from '../lib/engine'
 import { uciPvToSan, formatMoves, plyFromFen } from '../lib/chess'
 import { useStore } from '../lib/store'
+import { themeColor } from '../lib/theme'
 
 interface Props {
   fen: string
@@ -12,7 +13,8 @@ interface Props {
   onArrows?: (arrows: Arrow[]) => void
 }
 
-const ARROW_COLORS = ['rgba(40, 140, 255, 0.85)', 'rgba(40, 140, 255, 0.45)', 'rgba(40, 140, 255, 0.28)']
+// Arrows are drawn as SVG, which can't read CSS variables, so resolve them per analysis.
+const arrowColors = () => ['--arrow-1', '--arrow-2', '--arrow-3'].map(themeColor)
 
 export default function EnginePanel({ fen, on, onToggle, onArrows }: Props) {
   const { data } = useStore()
@@ -40,10 +42,11 @@ export default function EnginePanel({ fen, on, onToggle, onArrows }: Props) {
       .analyze(fen, engineDepth, engineLines, (a) => {
         if (a.fen !== fen) return
         setAnalysis(a)
+        const colors = arrowColors()
         onArrows?.(
           a.lines
             .filter((l) => l.pv.length > 0)
-            .map((l, i) => ({ startSquare: l.pv[0].slice(0, 2), endSquare: l.pv[0].slice(2, 4), color: ARROW_COLORS[i] ?? ARROW_COLORS[2] })),
+            .map((l, i) => ({ startSquare: l.pv[0].slice(0, 2), endSquare: l.pv[0].slice(2, 4), color: colors[i] ?? colors[2] })),
         )
       })
       .catch(() => setError('Could not start the engine in this browser.'))

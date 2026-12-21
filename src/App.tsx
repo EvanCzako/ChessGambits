@@ -1,4 +1,6 @@
-import { StoreProvider } from './lib/store'
+import { useLayoutEffect } from 'react'
+import { StoreProvider, useStore } from './lib/store'
+import { applyTheme } from './lib/theme'
 import { useRoute } from './lib/router'
 import Library from './views/Library'
 import RepertoireView, { NotFound } from './views/RepertoireView'
@@ -47,9 +49,16 @@ function Nav() {
   )
 }
 
+function ThemeSync() {
+  const theme = useStore().data.settings.theme
+  useLayoutEffect(() => applyTheme(theme), [theme])
+  return null
+}
+
 export default function App() {
   return (
     <StoreProvider>
+      <ThemeSync />
       <Nav />
       <main>
         <Screen />

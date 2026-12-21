@@ -9,6 +9,7 @@ import { navigate } from '../lib/router'
 import { fenAt, formatMoves, parseMoveText, uid, verboseMoves } from '../lib/chess'
 import type { Repertoire } from '../lib/types'
 import { NotFound } from './RepertoireView'
+import { chaptersOf } from '../lib/chapters'
 
 interface Props {
   repId: string
@@ -28,6 +29,7 @@ export default function LineEditor({ repId, lineId, fromLineId, fromPly }: Props
   const [ply, setPly] = useState(initialMoves.length)
   const [name, setName] = useState(existing?.name ?? (branchSource ? `${branchSource.name} (branch)` : ''))
   const [notes, setNotes] = useState(existing?.notes ?? '')
+  const [chapter, setChapter] = useState(existing?.chapter ?? branchSource?.chapter ?? '')
   const [targetRep, setTargetRep] = useState(repId)
   const [paste, setPaste] = useState('')
   const [pasteError, setPasteError] = useState<string | null>(null)
@@ -71,7 +73,7 @@ export default function LineEditor({ repId, lineId, fromLineId, fromPly }: Props
 
   const save = () => {
     const finalName = name.trim() || formatMoves(moves.slice(0, 8))
-    const line = { id: existing?.id ?? uid(), name: finalName, moves, notes: notes.trim() || undefined }
+    const line = { id: existing?.id ?? uid(), name: finalName, moves, notes: notes.trim() || undefined, chapter: chapter.trim() || undefined }
     if (existing && targetRep !== repId) deleteLine(repId, existing.id)
     saveLine(targetRep, line)
     navigate(`/rep/${targetRep}/line/${line.id}`)
@@ -84,7 +86,7 @@ export default function LineEditor({ repId, lineId, fromLineId, fromPly }: Props
       <a className="back" href={existing ? `#/rep/${rep.id}/line/${existing.id}` : `#/rep/${rep.id}`}>
         ← Cancel
       </a>
-      <h1>{existing ? 'Edit line' : 'New line'}</h1>
+      <h1 className="page-title">{existing ? 'Edit line' : 'New line'}</h1>
       <div className="layout">
         <div className="board-col">
           <Board
@@ -145,6 +147,13 @@ export default function LineEditor({ repId, lineId, fromLineId, fromPly }: Props
             <label>
               Line name
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Accepted, 5...d5" />
+            </label>
+            <label>
+              Chapter <span className="muted">(optional)</span>
+              <input list="chapter-options" value={chapter} onChange={(e) => setChapter(e.target.value)} placeholder="e.g. Accepted" />
+              <datalist id="chapter-options">
+                {target && chaptersOf(target).map((c) => <option key={c} value={c} />)}
+              </datalist>
             </label>
             <label>
               Notes <span className="muted">(optional)</span>
