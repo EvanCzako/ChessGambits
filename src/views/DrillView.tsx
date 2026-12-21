@@ -379,7 +379,7 @@ function DrillSession({ queue }: { queue: Item[] }) {
             </div>
           ) : (
             <div className="row wrap">
-              <button className="btn primary big" onClick={nextLine} autoFocus>
+              <button className="btn primary big" onClick={nextLine}>
                 {index + 1 >= queue.length ? 'Finish' : 'Next line →'}
               </button>
               <button

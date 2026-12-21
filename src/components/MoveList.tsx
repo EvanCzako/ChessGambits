@@ -11,8 +11,16 @@ interface Props {
 
 export default function MoveList({ moves, ply, onSelect, hideFrom }: Props) {
   const ref = useRef<HTMLDivElement>(null)
+  // Keep the current move visible by scrolling only the list itself. scrollIntoView
+  // would also scroll the page, which jumps the board away on phones in portrait.
   useEffect(() => {
-    ref.current?.querySelector('.mv.current')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    const list = ref.current
+    const cur = list?.querySelector<HTMLElement>('.mv.current')
+    if (!list || !cur) return
+    const top = cur.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop
+    const bottom = top + cur.offsetHeight
+    if (top < list.scrollTop) list.scrollTop = top
+    else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight
   }, [ply])
 
   const rows = []
