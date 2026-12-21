@@ -1,0 +1,9 @@
+{
+  "name": "Gambit Trainer",
+  "short_name": "Gambits",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1b1d23",
+  "theme_color": "#1b1d23",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
