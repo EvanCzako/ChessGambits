@@ -13,7 +13,7 @@ A personal chess-openings trainer: a study library of repertoires, Chessly-style
 
 ## Default library
 
-New browsers start with the library in `src/data/default-library.json`. To update it, enter lines in the app, export a backup from Settings, and copy the `repertoires` you want into that file. Browsers that already have saved data keep their own library. **Settings → Restore missing starter repertoires** brings back any default repertoire you've deleted.
+New browsers start with the library in `src/data/default-library.json`. To update it, enter lines in the app, export a backup from Settings, and copy the `repertoires` you want into that file. Browsers that already have saved data keep their own library; to push new default lines into them, add a one-time step to `MIGRATIONS` in `src/lib/store.tsx` (see `mergeDefaultRep`). **Settings → Restore missing starter repertoires** brings back any default repertoire you've deleted.
 
 ## Engine choice
 

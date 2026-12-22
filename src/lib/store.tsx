@@ -36,28 +36,64 @@ function load(): AppData {
   } catch {
     /* fall through to a fresh start */
   }
-  return { version: 1, repertoires: seedRepertoires(), stats: {}, settings: DEFAULT_SETTINGS, migrations: ['chapters'] }
+  return { version: 1, repertoires: seedRepertoires(), stats: {}, settings: DEFAULT_SETTINGS, migrations: ALL_MIGRATIONS }
 }
 
-/**
- * One-time upgrade: chapters were added after lines already existed in this
- * browser, so copy each line's chapter from the default library by line id.
- * Runs once, so later chapter edits are never overwritten.
- */
+/** One-time upgrades, in order. Each runs once per browser (or backup) and is then recorded. */
+const MIGRATIONS: [string, (d: AppData) => AppData][] = [
+  ['chapters', addChapters],
+  ['milner-barry-2', (d) => mergeDefaultRep(d, 'p4s3s3lojql', 'Advance French. Sacrifice the d4 pawn for rapid development.')],
+]
+const ALL_MIGRATIONS = MIGRATIONS.map(([id]) => id)
+
 function migrate(d: AppData): AppData {
-  const done = d.migrations ?? []
-  if (done.includes('chapters')) return d
+  for (const [id, run] of MIGRATIONS) {
+    const done = d.migrations ?? []
+    if (!done.includes(id)) d = { ...run(d), migrations: [...done, id] }
+  }
+  return d
+}
+
+const defaultRep = (id: string) => seedRepertoires().find((r) => r.id === id)
+
+/**
+ * Chapters were added after lines already existed in this browser, so copy each
+ * line's chapter from the default library by line id.
+ */
+function addChapters(d: AppData): AppData {
   const chapterById = new Map<string, string>()
   for (const r of DEFAULT_LIBRARY.repertoires as Repertoire[])
     for (const l of r.lines) if (l.chapter) chapterById.set(l.id, l.chapter)
   return {
     ...d,
-    migrations: [...done, 'chapters'],
     repertoires: d.repertoires.map((r) => ({
       ...r,
       lines: r.lines.map((l) => (l.chapter || !chapterById.has(l.id) ? l : { ...l, chapter: chapterById.get(l.id) })),
     })),
   }
+}
+
+/**
+ * Bring a starter repertoire that grew in a later version into a browser that
+ * already has it, without touching the user's own changes: new lines are added,
+ * a line is extended only if the user's copy is an unedited start of it, and the
+ * description is replaced only if it is still the old default.
+ */
+function mergeDefaultRep(d: AppData, repId: string, oldDescription: string): AppData {
+  const def = defaultRep(repId)
+  if (!def) return d
+  const mine = d.repertoires.find((r) => r.id === repId) ?? d.repertoires.find((r) => r.name === def.name)
+  if (!mine) return { ...d, repertoires: [...d.repertoires, def] }
+  const isStartOf = (a: string[], b: string[]) => a.length <= b.length && a.every((m, i) => m === b[i])
+  const lines = mine.lines.map((l) => {
+    const dl = def.lines.find((x) => x.id === l.id)
+    if (!dl || !isStartOf(l.moves, dl.moves) || (l.notes && l.notes !== dl.notes)) return l
+    return { ...l, name: dl.name, moves: dl.moves, chapter: l.chapter ?? dl.chapter, notes: dl.notes }
+  })
+  const have = new Set(lines.flatMap((l) => [l.id, l.moves.join(' ')]))
+  for (const dl of def.lines) if (!have.has(dl.id) && !have.has(dl.moves.join(' '))) lines.push(dl)
+  const description = !mine.description || mine.description === oldDescription ? def.description : mine.description
+  return { ...d, repertoires: d.repertoires.map((r) => (r === mine ? { ...r, description, lines } : r)) }
 }
 
 export function validateImport(raw: unknown): AppData {
@@ -67,7 +103,7 @@ export function validateImport(raw: unknown): AppData {
     if (!r.id || !r.name || !Array.isArray(r.lines)) throw new Error('A repertoire in this file is malformed.')
     for (const l of r.lines) parseMoveText(l.moves.join(' ')) // throws on illegal lines
   }
-  // Older backups predate chapters, so give them the same one-time upgrade.
+  // Older backups get the same one-time upgrades.
   return migrate({ version: 1, repertoires: d.repertoires, stats: d.stats ?? {}, settings: { ...DEFAULT_SETTINGS, ...d.settings }, migrations: d.migrations })
 }
 
